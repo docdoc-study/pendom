@@ -5,7 +5,7 @@ open class BusinessException(
     val errorCode: ErrorCode
 ) : RuntimeException(message)
 
-class DuplicateEmailException(message: String = "이미 존재하는 이메일입니다.") :
+class DuplicateTokenException(message: String = "이미 존재하는 token입니다.") :
     BusinessException(message, ErrorCode.DUPLICATE_EMAIL)
 
 class InvalidCredentialsException(message: String = "이메일 또는 비밀번호가 일치하지 않습니다.") :

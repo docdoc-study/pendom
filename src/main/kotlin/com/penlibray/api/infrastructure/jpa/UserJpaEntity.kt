@@ -1,21 +1,20 @@
 package com.penlibray.api.infrastructure.jpa
 
+import com.penlibray.api.domain.auth.AccountId
 import com.penlibray.api.domain.auth.User
+import com.penlibray.api.domain.auth.UserId
 import jakarta.persistence.*
 import java.time.LocalDateTime
+import java.util.*
 
 @Entity
 @Table(name = "users")
 class UserJpaEntity(
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long? = null,
+    val id: String = UUID.randomUUID().toString(),
 
     @Column(nullable = false, unique = true)
-    val email: String,
-
-    @Column(nullable = false)
-    val password: String,
+    val accountId: String,
 
     @Column(nullable = false)
     val name: String,
@@ -28,9 +27,8 @@ class UserJpaEntity(
 ) {
     fun toDomain(): User {
         return User(
-            id = id,
-            email = email,
-            password = password,
+            id = UserId(id.toLong()),
+            accountId = AccountId.from(accountId),
             name = name
         )
     }
@@ -38,9 +36,8 @@ class UserJpaEntity(
     companion object {
         fun from(user: User): UserJpaEntity {
             return UserJpaEntity(
-                id = user.id,
-                email = user.email,
-                password = user.password,
+                id = user.id?.value?.toString() ?: UUID.randomUUID().toString(),
+                accountId = user.accountId.value,
                 name = user.name
             )
         }
