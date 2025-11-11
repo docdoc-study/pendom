@@ -2,6 +2,7 @@ package com.penlibray.api.infrastructure.exception
 
 import com.penlibray.api.domain.exception.BusinessException
 import com.penlibray.api.domain.exception.ErrorCode
+import io.swagger.v3.oas.annotations.media.Schema
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.validation.FieldError
@@ -105,15 +106,50 @@ class GlobalExceptionHandler {
     }
 }
 
+@Schema(description = "에러 응답")
 data class ErrorResponse(
+    @field:Schema(
+        description = "에러 코드",
+        example = "INVALID_CREDENTIALS"
+    )
     val code: String,
+
+    @field:Schema(
+        description = "에러 메시지",
+        example = "이메일 또는 비밀번호가 일치하지 않습니다."
+    )
     val message: String,
+
+    @field:Schema(
+        description = "발생 시간",
+        example = "2025-11-11T10:30:00"
+    )
     val timestamp: LocalDateTime
 )
 
+@Schema(description = "유효성 검증 에러 응답")
 data class ValidationErrorResponse(
+    @field:Schema(
+        description = "에러 코드",
+        example = "INVALID_INPUT_VALUE"
+    )
     val code: String,
+
+    @field:Schema(
+        description = "에러 메시지",
+        example = "입력값 검증에 실패했습니다."
+    )
     val message: String,
+
+    @field:Schema(
+        description = "필드별 에러 메시지",
+        example = """{"email": "올바른 이메일 형식이 아닙니다.", "password": "비밀번호는 최소 8자 이상이어야 합니다."}"""
+    )
     val errors: Map<String, String>,
+
+    @field:Schema(
+        description = "발생 시간",
+        example = "2025-11-11T10:30:00"
+    )
     val timestamp: LocalDateTime
 )

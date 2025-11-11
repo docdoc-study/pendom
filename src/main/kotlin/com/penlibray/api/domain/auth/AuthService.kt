@@ -5,6 +5,7 @@ import com.penlibray.api.domain.exception.InvalidCredentialsException
 import com.penlibray.api.infrastructure.jpa.UserJpaEntity
 import com.penlibray.api.infrastructure.jpa.UserRepository
 import com.penlibray.api.infrastructure.security.JwtTokenProvider
+import io.swagger.v3.oas.annotations.media.Schema
 import org.springframework.stereotype.Service
 
 @Service
@@ -86,8 +87,23 @@ data class LoginRequest(
     val accountId: String
 )
 
+@Schema(description = "인증 응답")
 data class AuthResponse(
+    @field:Schema(
+        description = "JWT 토큰",
+        example = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    )
     val token: String,
+
+    @field:Schema(
+        description = "계정 식별자 (anonymous_xxx 또는 user_xxx)",
+        example = "user_abc123def456"
+    )
     val accountId: String,
+
+    @field:Schema(
+        description = "사용자 이름",
+        example = "익명1234"
+    )
     val name: String
 )
