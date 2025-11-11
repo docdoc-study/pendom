@@ -27,7 +27,7 @@ class UserJpaEntity(
 ) {
     fun toDomain(): User {
         return User(
-            id = UserId(id.toLong()),
+            id = UserId(id),
             accountId = AccountId.from(accountId),
             name = name
         )
