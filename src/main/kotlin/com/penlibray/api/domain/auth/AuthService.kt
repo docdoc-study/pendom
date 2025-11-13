@@ -21,7 +21,9 @@ class AuthService(
         val user = User(
             id = null,
             accountId = accountId,
-            name = generateRandomName()
+            name = generateRandomName(),
+            description = "",
+            profileImageUrl = null
         )
 
         val savedUser = userRepository.save(UserJpaEntity.from(user))
@@ -45,7 +47,9 @@ class AuthService(
         val user = User(
             id = null,
             accountId = accountId,
-            name = generateRandomName()
+            name = generateRandomName(),
+            description = "",
+            profileImageUrl = null
         )
 
         val savedUser = userRepository.save(UserJpaEntity.from(user))
